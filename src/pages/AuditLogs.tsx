@@ -7,7 +7,7 @@ import { Download } from "lucide-react";
 import { toast } from "sonner";
 import type { AuditLog } from "@/lib/mock-data";
 import { jsPDF } from "jspdf";
-import "jspdf-autotable";
+import { autoTable } from "jspdf-autotable";
 
 const AuditLogs = () => {
   const { data: logs = [], isLoading } = useQuery({
@@ -60,7 +60,7 @@ const AuditLogs = () => {
       doc.setTextColor(100);
       doc.text(`Generated: ${new Date().toLocaleString()}  |  Total: ${logs.length} entries`, 14, 28);
 
-      (doc as any).autoTable({
+      autoTable(doc, {
         startY: 34,
         head: [["Timestamp", "Platform", "Score", "Risk Flags", "Summary"]],
         body: logs.map((l) => [
